@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITE-OFICIAL</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            background-image: url('cavaco.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 500px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: black;
+            transition: width 0.3s; /* Adiciona uma transição suave ao redimensionar */
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .resultado {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        #resultado1 {
+            color: #28a745;
+        }
+        #resultado1-extra {
+            color: #dc3545;
+        }
+        #resultado2 {
+            color: #007bff;
+        }
+
+        /* --- MEDIA QUERIES PARA RESPONSIVIDADE --- */
+
+        /* Estilos para telas menores, como celulares */
+        @media (max-width: 600px) {
+            .container {
+                width: 90%; /* Ocupa 90% da largura da tela */
+                padding: 15px;
+            }
+            .resultado {
+                font-size: 1em; /* Fonte um pouco menor para telas pequenas */
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <label for="toneladas1"><b>VALOR DA TONELADA DO CAVACO R$380,00</b></label>
+    <input type="number" id="toneladas1" placeholder="TONELADAS GASTA" required oninput="calcular()">
+
+    <div id="resultado1" class="resultado">
+        VALOR COMPRADO/GASTO CAVACO 💲: R$ 0,00 MEGA GERADOS ⚡: 0
+    </div>
+    <div id="resultado1-extra" class="resultado">
+      (M³): 0,00
+    </div>
+</div>
+
+<div class="container">
+    <label for="toneladas2"></label>
+    <input type="number" id="toneladas2" placeholder="METROS CÚBICOS GASTOS" required oninput="calcular()">
+
+    <div id="resultado2" class="resultado">
+        VALOR COMPRADO/GASTO (M³) 💲: R$ 0,00
+    </div>
+    <div id="toneladasVapor" class="resultado">
+        TONELADAS DE VAPOR 💨: 0,00
+    </div>
+</div>
+
+<script>
+    function calcular() {
+        // Cálculo da primeira área (multiplicação por 380 e cálculo dos "megas")
+        const inputToneladas1 = document.getElementById('toneladas1');
+        const valorInput1 = parseFloat(inputToneladas1.value) || 0;
+        const resultado1 = valorInput1 * 380;
+        const megas = valorInput1; // A cada 1 tonelada de cavaco, você está considerando 1 "mega". Se a lógica for outra, ajuste aqui.
+        
+        const resultadoFormatado1 = new Intl.NumberFormat('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        }).format(resultado1);
+        
+        document.getElementById('resultado1').textContent = `VALOR COMPRADO/GASTO CAVACO 💲: ${resultadoFormatado1}  MEGA GERADOS ⚡: ${megas}`;
+
+        // Cálculo adicional da primeira área (multiplicação por 3 para obter m³)
+        const resultado1Extra = valorInput1 * 3;
+        const resultadoFormatado1Extra = resultado1Extra.toFixed(2).replace('.', ',');
+        document.getElementById('resultado1-extra').textContent = `(M³): ${resultadoFormatado1Extra}`;
+
+        // Atribui o resultado em m³ ao segundo campo de input
+        const inputToneladas2 = document.getElementById('toneladas2');
+        inputToneladas2.value = resultado1Extra; 
+
+        // Cálculo da segunda área (multiplicação por 126.667)
+        const valorInput2 = parseFloat(inputToneladas2.value) || 0;
+        const resultado2 = valorInput2 * 126.667;
+        
+        const resultadoFormatado2 = new Intl.NumberFormat('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        }).format(resultado2);
+        
+        document.getElementById('resultado2').textContent = `VALOR COMPRADO/GASTO (m³) 💲: ${resultadoFormatado2}`; 
+
+        // NOVO CÁLCULO: TONELADAS DE VAPOR
+        const toneladasVapor = valorInput2 * 1;
+        const toneladasVaporFormatado = toneladasVapor.toFixed(2).replace('.', ',');
+        document.getElementById('toneladasVapor').textContent = `TONELADAS DE VAPOR 💨: ${toneladasVaporFormatado}`;
+    }
+</script>
+
+</body>
+</html>
